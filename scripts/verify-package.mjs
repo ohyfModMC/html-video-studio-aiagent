@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-const tarball = resolve(process.argv[2] ?? 'packages/dsh-html-video-studio/dsh-html-video-studio-0.1.0.tgz')
+const tarball = resolve(process.argv[2] ?? 'dsh-html-video-studio-0.1.0.tgz')
 const profileModules = process.argv[3] ?? join(process.env.USERPROFILE ?? '', '.dsh', 'profiles', 'node_modules')
 const DEPS = ['@deepseek-ai/dsh-tools', '@deepseek-ai/cordis', '@deepseek-ai/schemastery', '@deepseek-ai/cosmokit']
 
