@@ -1,0 +1,63 @@
+{
+  "name": "@dsh/html-video-studio",
+  "version": "0.1.0",
+  "description": "HTML/AVG video studio for DSH: frame-accurate HTML scenes to MP4 with a code-synthesised soundtrack, plus media probing/analysis/overlay tools.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "html",
+    "video",
+    "ffmpeg",
+    "visual-novel",
+    "avg"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "engine/bin",
+    "engine/lib",
+    "engine/assets",
+    "engine/examples",
+    "engine/package.json",
+    "plugins.mjs",
+    "README.md"
+  ],
+  "dsh": {
+    "plugin": {
+      "name": "html-video-studio"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:sync": "node scripts/sync-engine.mjs",
+    "test": "node test/smoke.mjs"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/USERNAME/html-video-studio.git"
+  },
+  "homepage": "https://github.com/USERNAME/html-video-studio#readme",
+  "bugs": {
+    "url": "https://github.com/USERNAME/html-video-studio/issues"
+  },
+  "dependencies": {
+    "@dsh/html-video-studio": "^0.1.0"
+  }
+}

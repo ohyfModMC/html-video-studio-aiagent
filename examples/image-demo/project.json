@@ -1,0 +1,15 @@
+{
+  "name": "image-demo",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "scenes": [
+    { "id": "photo", "name": "图片场景", "html": "scenes/photo.html", "duration": 2.5 }
+  ],
+  "audio": {
+    "sampleRate": 44100,
+    "seed": 424242,
+    "code": "async (ctx, kit) => {\n  kit.noise({ start: 0, dur: 0.6, type: 'highpass', freq: 3200, gain: 0.05 })\n  kit.tone({ start: 0.1, dur: 2.2, freq: 196, to: 261.63, type: 'triangle', gain: 0.08, wet: 0.4 })\n  kit.chime({ start: 0.4, notes: [659.25, 783.99, 987.77], step: 0.12, gain: 0.12 })\n  kit.fadeMaster({ in: 0.15, out: 0.5 })\n}"
+  },
+  "render": { "workers": 1, "out": "out/image-demo.mp4" }
+}

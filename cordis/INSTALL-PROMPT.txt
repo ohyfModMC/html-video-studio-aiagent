@@ -1,0 +1,194 @@
+================================================================
+ HTML/AVG 视频工作室 · 快速上手（给人和给 AI 通用）
+================================================================
+ 完整版：README 里的「<studio>/USAGE.md」
+ 本文件是压缩版。命令里的 <studio> = 你自己放这个文件夹的位置，例如
+ Windows:  D:\tools\html-video-studio
+ macOS/Linux: ~/tools/html-video-studio
+ （已 cd 进安装目录时，直接用 node bin/render.mjs ... 即可）
+================================================================
+
+
+■ 第 0 步：确认环境（30 秒）
+----------------------------------------------------------------
+在终端里粘一行：
+
+    node <studio>/bin/render.mjs check
+
+看到 "ok": true 就通过（会列出 chrome 与 ffmpeg 的路径）。
+  如果 "ffmpeg": null  → 装 ffmpeg，并把它的 bin 目录加进 PATH
+  如果 "chrome": null  → 装 Chrome 或 Edge
+
+
+■ 第 1 步：先看效果（1 分钟）
+----------------------------------------------------------------
+    cd <studio>
+    node bin/render.mjs render examples/avg-demo/tiny.json
+
+约 15 秒出片，结果在 examples/avg-demo/out/tiny.mp4（640x360，3 秒，带音效）。
+
+完整版示例：
+
+    node bin/render.mjs render examples/avg-demo/project.json
+
+结果在 examples/avg-demo/out/avg-demo.mp4（1280x720，8.5 秒，约 50 秒渲染）。
+
+
+■ 第 2 步：做自己的视频（只有 3 个文件）
+----------------------------------------------------------------
+新建一个文件夹（位置随意），例如 D:\我的视频\ 或 ~/videos/我的视频/ ，里面放：
+
+    project.json        时间线（从 prompts/project-template.json 复制回来改）
+    scenes\01.html      第一个画面（普通网页）
+    scenes\02.html      第二个画面
+    assets\             （可选）图片、视频素材
+
+project.json 最小示例：
+
+    {
+      "name": "我的视频",
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "scenes": [
+        { "id": "s1", "html": "scenes/01.html", "duration": 4 },
+        { "id": "s2", "html": "scenes/02.html", "duration": 3 }
+      ],
+      "audio": {
+        "code": "async (ctx, kit) => { kit.pad({ chord: [110, 164.81, 220], dur: 7, gain: 0.08 }); kit.chime({ start: 3.6 }); kit.fadeMaster({ in: 0.4, out: 0.8 }) }"
+      },
+      "render": { "workers": 1, "out": "out/我的视频.mp4" }
+    }
+
+scenes/01.html 的要点：普通 HTML/CSS 就行，CSS 动画会被渲染器自动定格到每一帧。
+
+    <style>
+      .t span { opacity: 0; animation: up .6s ease-out both; }
+      .t span:nth-child(2) { animation-delay: .25s; }
+      @keyframes up { from { opacity: 0; transform: translateY(30px) } to { opacity: 1; transform: none } }
+    </style>
+    <div class="t"><span>星</span><span>之</span><span>旅店</span></div>
+
+只有需要精确控制（打字机、计数、canvas 绘制）时才加：
+
+    <script>
+      window.__seek = function (seconds) { /* 按秒更新画面 */ }
+    </script>
+
+渲染：
+
+    node <studio>/bin/render.mjs render "D:\我的视频\project.json"
+
+结果：D:\我的视频\out\我的视频.mp4
+
+
+■ 常用命令一览
+----------------------------------------------------------------
+（默认已 cd 进安装目录；在别处调用就给 bin/render.mjs 补上 <studio>/ 前缀）
+
+    node bin/render.mjs check                                   环境自检
+    node bin/render.mjs state   <project.json>                  看时间线
+    node bin/render.mjs render  <project.json> [--workers 2]    渲染整片
+    node bin/render.mjs frame   <project.json> --at 2.5         导出某一秒的画面
+    node bin/render.mjs audio   <project.json> --out out/a.wav  只渲染音轨
+    node bin/render.mjs import  <project.json> <图片路径>         把图片放进项目的 assets
+    node bin/render.mjs probe   <video.mp4>                     视频信息
+    node bin/render.mjs frames  <video.mp4> --fps 2 --out frames/    抽帧
+    node bin/render.mjs sheet   <video.mp4> --fps 1 --cols 4 --rows 3  联系表
+    node bin/render.mjs analyze <video.mp4> --fps 2             逐帧分析
+    node bin/render.mjs overlay <video.mp4> --image logo.png --x 40 --y 40 --width 220
+    node bin/render.mjs image   pic.png --width 1280 --crop 1280:720 --format jpeg
+
+命令写绝对路径即可，在任意目录、任意会话都能跑。
+
+
+■ 常见坑（会让人白等）
+----------------------------------------------------------------
+  * 场景里不要用 Date.now()、无种子随机、CSS transition（它们不可 seek）
+  * backdrop-filter、大面积模糊、几百个动画元素会明显变慢
+  * 性能参考（2 核笔记本）：720p30 纯 HTML 约 0.18 秒/帧；视频当底板约 0.54 秒/帧
+  * 卡住时先清理残留浏览器（Windows：Get-Process chrome | Stop-Process -Force）再重跑
+
+
+================================================================
+ 给别的 agent 用（插件 = 12 个工具 + 一个面板 · 仅 DSH）
+================================================================
+
+■ 最省事：把这句话发给那个 agent
+----------------------------------------------------------------
+请读取 <studio>/cordis/INSTALL.md，按其中「手动安装」一节，
+把 HTML/AVG 视频工作室插件装到当前会话并运行，然后调用 video_studio_info() 自检并汇报。
+（如果提示需要授权，请提醒用户在运行卡片上点一次「允许」。）
+
+■ 手动三段（agent 照做即可）
+----------------------------------------------------------------
+1) 读取 <studio>/cordis/plugin.host.js 与 plugin.client.js 的全部内容。
+   注意：这两个文件的内容已经是函数体，不要再包一层 function。
+
+2) 定义插件：
+
+   cordis_define({
+     plugin: { kind: 'new', idPrefix: 'hvidst' },
+     name: 'HTML/AVG 视频工作室',
+     purpose: '把 HTML/AVG 场景逐帧渲染成带音效的 MP4；处理已有视频/图片；视觉逐帧分析。',
+     code: { host: <plugin.host.js 全文>, client: <plugin.client.js 全文> }
+   })
+
+3) 激活：
+
+   cordis_run({ pluginId: 'hvidst-1', packageId: 'pkg-1', mode: 'run' })
+
+   如果返回 awaiting-approval，请用户在运行卡片上点一次「允许」
+   （单击 = 只授权当前版本；双击 = 该插件的后续版本也免审批）。
+
+4) 自检：
+
+   video_studio_info()          // 看 env.ok 与 studioDir
+   media_probe({ input: '<studio>\\examples\\avg-demo\\out\\avg-demo.mp4' })
+
+■ 12 个工具
+----------------------------------------------------------------
+  渲染类：video_studio_info / video_render / video_studio_job / video_frame
+  项目类：video_import_image / video_review
+  媒体类：media_probe / media_frames / media_analyze / media_overlay / media_image / media_review
+
+■ 不是 DSH（Claude Code / Cursor / Codex / CI）
+----------------------------------------------------------------
+  不需要插件，直接跑命令行；详见 <studio>/PORTABILITY.md。
+  三方依赖清单：Node >= 20、Chrome/Edge、ffmpeg（含 ffprobe）。无需 npm install。
+
+■ 搬目录 / 换机器
+----------------------------------------------------------------
+  * 引擎零配置：整个文件夹复制走即可，跑 node <新位置>/bin/render.mjs check 通过就行
+  * 插件找引擎的顺序：DSH_STUDIO_DIR 环境变量 → 从插件源码目录向上找 bin/render.mjs → 源码里的默认路径
+  * 面板第一行的「引擎目录」和 video_studio_info().studioDir 会显示实际用的是哪一份
+  * Chrome 与 ffmpeg 可用 DSH_CHROME_PATH、DSH_FFMPEG_PATH 指定
+
+■ 重装 / 更新 / 卸载
+----------------------------------------------------------------
+  cordis_define({ plugin: { kind: 'existing', pluginId: 'hvidst-1' }, ... })   追加新版本
+  cordis_run({ mode: 'update', packageId: <新包> })                            切到新版本
+  cordis_stop({ pluginId: 'hvidst-1' })                                        暂停（保留版本）
+  cordis_undefine({ pluginId: 'hvidst-1' })                                    彻底移除
+  刷新源码快照：node <studio>/cordis/export-from-session.mjs
+
+
+■ 三条可直接复制的请求
+----------------------------------------------------------------
+[做新视频]
+用 html-video-studio 做一条 8 秒、1280x720、30fps 的成片，主题是「深夜电台」。
+分镜：0 到 4 秒是城市夜景加光斑，4 到 8 秒是标题卡「星之旅店」。
+音效：低频 pad 铺底，4 秒处转场 whoosh，4.2 秒处 chime，结尾淡出。
+先出 3 张静帧给我看，再全量渲染，最后汇报路径、大小和耗时。
+
+[包装现成视频]
+把 <视频路径> 重新包装成 8 秒成片：先 probe 看参数；把 logo.png 导入项目的 assets；
+场景里用 video 标签当底板（用 __avgSeekVideo 精确 seek），右下角叠画中画，左侧加标题，重做音效；
+先出 3 帧确认对位，再全量渲染。
+
+[分析一段视频]
+分析 <视频路径>：先用 analyze --fps 2 拿亮度曲线、硬切点、静音段和音量，
+需要画面解读就抽帧交给视觉模型。最后给我一份中文报告：
+时间轴上发生了什么、一共有几个镜头、有没有空帧或突兀跳变、音频有什么问题、以及可执行的修改建议。
+
+================================================================

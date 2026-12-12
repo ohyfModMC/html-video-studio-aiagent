@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>标题 · 场景二</title>
+<style>
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #03040a; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; }
+  .stage { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(110% 90% at 50% 45%, #101a3c 0%, #070a16 55%, #020308 100%); }
+  .rays { position: absolute; left: 50%; top: 50%; width: 1400px; height: 1400px; margin: -700px 0 0 -700px; opacity: .5;
+          background: conic-gradient(from 0deg, transparent 0deg, rgba(124, 92, 255, .16) 12deg, transparent 26deg, rgba(65, 209, 255, .13) 48deg, transparent 62deg,
+                     rgba(124, 92, 255, .14) 96deg, transparent 120deg, rgba(65, 209, 255, .12) 168deg, transparent 190deg,
+                     rgba(124, 92, 255, .15) 240deg, transparent 268deg, rgba(65, 209, 255, .12) 320deg, transparent 360deg);
+          animation: spin 22s linear infinite; filter: blur(2px); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .ring { position: absolute; left: 50%; top: 46%; width: 560px; height: 560px; margin: -280px 0 0 -280px; border-radius: 50%;
+          border: 2px solid rgba(130, 190, 255, .35); box-shadow: 0 0 80px rgba(90, 150, 255, .25), inset 0 0 60px rgba(90, 150, 255, .18);
+          opacity: 0; animation: ringIn 1.1s ease-out .35s forwards; }
+  @keyframes ringIn { 0% { opacity: 0; transform: scale(.72); } 60% { opacity: 1; } 100% { opacity: .85; transform: scale(1); } }
+  .ring2 { width: 720px; height: 720px; margin: -360px 0 0 -360px; border-style: dashed; border-color: rgba(180, 210, 255, .18);
+           animation: ringIn2 1.4s ease-out .6s forwards, spinRev 40s linear infinite; }
+  @keyframes ringIn2 { 0% { opacity: 0; } 100% { opacity: .6; } }
+  @keyframes spinRev { to { transform: rotate(-360deg); } }
+  .title { position: absolute; left: 0; right: 0; top: 38%; text-align: center; font-size: 84px; font-weight: 800; letter-spacing: .24em;
+           background: linear-gradient(180deg, #ffffff, #9fd0ff 55%, #7c5cff);
+           -webkit-background-clip: text; background-clip: text; color: transparent;
+           text-shadow: 0 0 40px rgba(120, 170, 255, .45);
+           opacity: 0; transform: translateY(26px) scale(.96); animation: titleIn 1.2s cubic-bezier(.16, 1, .3, 1) .5s forwards; }
+  @keyframes titleIn { to { opacity: 1; transform: translateY(0) scale(1); } }
+  .subtitle { position: absolute; left: 0; right: 0; top: 55%; text-align: center; font-size: 24px; letter-spacing: .5em; color: #9ab6e8;
+              opacity: 0; animation: subIn 1s ease-out 1.15s forwards; }
+  @keyframes subIn { to { opacity: .92; } }
+  .line { position: absolute; left: 50%; top: 63%; width: 0; height: 1px; margin-left: 0;
+          background: linear-gradient(90deg, transparent, #7cc8ff, transparent); animation: lineGrow 1.2s ease-out .9s forwards; }
+  @keyframes lineGrow { to { width: 520px; margin-left: -260px; } }
+  .dust { position: absolute; inset: 0; }
+  .mote { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #cfe3ff; opacity: .7;
+          animation: float 9s linear infinite; }
+  @keyframes float { 0% { transform: translateY(0) scale(.8); opacity: 0; } 12% { opacity: .8; } 100% { transform: translateY(-190px) scale(1.1); opacity: 0; } }
+  .vignette { position: absolute; inset: 0; pointer-events: none;
+              background: radial-gradient(110% 110% at 50% 50%, transparent 52%, rgba(0, 0, 0, .68) 100%); }
+  .flash { position: absolute; inset: 0; background: #eaf4ff; opacity: 0; animation: flash 0.9s ease-out .82s forwards; }
+  @keyframes flash { 0% { opacity: .85; } 100% { opacity: 0; } }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="rays"></div>
+  <div class="ring"></div>
+  <div class="ring ring2"></div>
+  <div class="dust" id="dust"></div>
+  <div class="title">星 之 旅 店</div>
+  <div class="line"></div>
+  <div class="subtitle">A S T R A L &nbsp; I N N</div>
+  <div class="vignette"></div>
+  <div class="flash"></div>
+</div>
+<script>
+  let seed = 777 >>> 0
+  const rnd = () => { seed ^= seed << 13; seed >>>= 0; seed ^= seed >> 17; seed ^= seed << 5; seed >>>= 0; return seed / 4294967296 }
+  const dust = document.getElementById('dust')
+  for (let i = 0; i < 42; i++) {
+    const m = document.createElement('div')
+    m.className = 'mote'
+    m.style.left = (rnd() * 100).toFixed(2) + '%'
+    m.style.top = (55 + rnd() * 45).toFixed(2) + '%'
+    m.style.animationDelay = (rnd() * 9).toFixed(2) + 's'
+    m.style.animationDuration = (7 + rnd() * 6).toFixed(2) + 's'
+    m.style.opacity = (0.3 + rnd() * 0.6).toFixed(2)
+    dust.appendChild(m)
+  }
+  // subtle camera push-in driven by the renderer clock
+  window.__seek = (seconds) => {
+    const k = Math.min(1, seconds / 3)
+    const stage = document.querySelector('.stage')
+    stage.style.transform = 'scale(' + (1 + 0.05 * k).toFixed(4) + ')'
+    return seconds
+  }
+</script>
+</body>
+</html>

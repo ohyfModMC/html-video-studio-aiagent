@@ -1,0 +1,18 @@
+{
+  "name": "new-project",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "capture": "jpeg",
+  "quality": 95,
+  "scenes": [
+    { "id": "s1", "name": "场景一", "html": "scenes/01.html", "duration": 4 },
+    { "id": "s2", "name": "标题卡", "html": "scenes/02.html", "duration": 3 }
+  ],
+  "audio": {
+    "sampleRate": 44100,
+    "seed": 20260101,
+    "code": "async (ctx, kit, info) => {\n  // 氛围铺底\n  kit.pad({ chord: [110, 164.81, 220], start: 0, dur: info.duration, gain: 0.08, cutoff: 640, wet: 0.5 })\n  kit.noise({ start: 0, dur: info.duration, type: 'lowpass', freq: 360, q: 0.6, gain: 0.04 })\n  // 转场 / 落地\n  kit.whoosh({ start: 3.4, dur: 0.9, from: 300, to: 3600, gain: 0.2 })\n  kit.impact({ start: 4.0, gain: 0.32 })\n  kit.chime({ start: 4.05, notes: [523.25, 659.25, 783.99], step: 0.1, gain: 0.14 })\n  kit.fadeMaster({ in: 0.4, out: 0.8 })\n}"
+  },
+  "render": { "preset": "ultrafast", "crf": 18, "workers": 2, "out": "out/new-project.mp4" }
+}

@@ -1,0 +1,27 @@
+# Dependencies — the engine itself has none; this only covers tooling.
+# Some tools (especially when the monorepo is seen from a parent folder) write a
+# lockfile here; keep it out of the published repository.
+node_modules/
+package-lock.json
+
+# Build artifacts (regenerate with the commands in README §10)
+packages/dsh-html-video-studio/engine/
+*.tgz
+
+# Render output and per-project scratch directories
+out/
+.render/
+frames/
+*.mp4
+*.wav
+
+# Keep the placeholder READMEs inside those directories
+!examples/**/out/README.md
+!examples/**/assets/README.md
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log

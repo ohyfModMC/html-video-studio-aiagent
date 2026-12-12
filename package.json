@@ -1,0 +1,40 @@
+{
+  "name": "html-video-studio-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "HTML/AVG scenes -> frame-accurate MP4 with code-synthesised sound. Engine + DSH plugin bundle + skills for other agents.",
+  "bin": {
+    "html-video-studio": "./bin/render.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "check": "node bin/render.mjs check",
+    "demo": "node bin/render.mjs render examples/avg-demo/tiny.json",
+    "build": "node scripts/build.mjs",
+    "build:sync": "node scripts/sync-engine.mjs",
+    "test": "node bin/render.mjs check && node cordis/check-portability.mjs",
+    "pack": "npm pack ./packages/dsh-html-video-studio"
+  },
+  "keywords": [
+    "html",
+    "video",
+    "ffmpeg",
+    "headless-chrome",
+    "visual-novel",
+    "avg",
+    "dsh-plugin",
+    "claude-code",
+    "codex"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/USERNAME/html-video-studio.git"
+  }
+}

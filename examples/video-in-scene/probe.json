@@ -1,0 +1,12 @@
+{
+  "name": "video-probe",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "capture": "jpeg",
+  "quality": 95,
+  "scenes": [
+    { "id": "bgonly", "name": "只放背景视频", "html": "scenes/bgonly.html", "duration": 8.5 }
+  ],
+  "render": { "workers": 1, "out": "out/video-probe.mp4" }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "avg-demo",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "capture": "png",
+  "scenes": [
+    { "id": "night", "name": "夜谈", "html": "scenes/01-night.html", "duration": 5 },
+    { "id": "title", "name": "标题卡", "html": "scenes/02-title.html", "duration": 3.5 }
+  ],
+  "audio": {
+    "sampleRate": 44100,
+    "seed": 20240612,
+    "code": "async (ctx, kit, info) => {\n  // ---- scene 1 · night ----\n  kit.pad({ chord: [110, 164.81, 220, 329.63], start: 0, dur: 5.2, gain: 0.085, cutoff: 620, open: 1.9, wet: 0.55 })\n  kit.noise({ start: 0, dur: 5.2, type: 'lowpass', freq: 380, q: 0.6, gain: 0.045 })\n  for (let i = 0; i < 6; i++) kit.bell({ freq: kit.hz(['A5', 'C6', 'E6', 'A6'][i % 4]), start: 0.4 + i * 0.7, dur: 1.6, gain: 0.05, wet: 0.7 })\n  kit.typing({ start: 0.92, count: 25, step: 0.08, gain: 0.06 })\n  kit.typing({ start: 3.42, count: 17, step: 0.075, gain: 0.055 })\n  kit.blip({ start: 3.38, freq: 1480, gain: 0.05 })\n\n  // ---- transition ----\n  kit.whoosh({ start: 4.5, dur: 1.1, from: 300, to: 4200, gain: 0.22 })\n  kit.impact({ start: 5.0, gain: 0.32 })\n\n  // ---- scene 2 · title ----\n  kit.pad({ chord: [130.81, 196.0, 261.63, 392.0], start: 5.0, dur: 3.4, gain: 0.1, cutoff: 800, open: 1.8, wet: 0.5 })\n  kit.chime({ start: 5.82, notes: [523.25, 659.25, 783.99, 1046.5, 1318.5], step: 0.075, gain: 0.16, dur: 1.6 })\n  kit.impact({ start: 5.82, gain: 0.48 })\n  kit.noise({ start: 5.82, dur: 1.2, type: 'highpass', freq: 5200, q: 0.5, gain: 0.06, wet: 0.4 })\n  for (let i = 0; i < 8; i++) kit.bell({ freq: kit.hz(['E6', 'G#6', 'B6', 'E7'][i % 4]), start: 6.0 + i * 0.16, dur: 1.1, gain: 0.045, pan: (i - 3.5) * 0.12, wet: 0.6 })\n\n  kit.fadeMaster({ in: 0.5, out: 1.0 })\n}"
+  },
+  "render": { "preset": "ultrafast", "crf": 18, "workers": 2, "out": "out/avg-demo.mp4" }
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>图片场景</title>
+<style>
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #05060a; font-family: "Microsoft YaHei", sans-serif; }
+  .stage { position: absolute; inset: 0; overflow: hidden; }
+  .photo { position: absolute; inset: -4%; background-image: url("../assets/shot.png"); background-size: cover; background-position: center;
+           animation: push 3s ease-out both; }
+  @keyframes push { from { transform: scale(1.14) translateY(1.2%); } to { transform: scale(1) translateY(0); } }
+  .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(2, 4, 12, .15) 0%, rgba(2, 4, 12, .72) 78%, rgba(2, 4, 12, .92) 100%); }
+  .badge { position: absolute; left: 6%; top: 8%; padding: 6px 14px; border-radius: 999px; font-size: 15px; letter-spacing: .28em;
+           color: #dbe9ff; border: 1px solid rgba(160, 200, 255, .45); background: rgba(10, 18, 40, .55);
+           animation: fadeUp .9s cubic-bezier(.2, .8, .2, 1) .15s both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  .title { position: absolute; left: 6%; right: 6%; bottom: 20%; font-size: 62px; font-weight: 800; letter-spacing: .06em; color: #fff;
+           text-shadow: 0 6px 30px rgba(0, 0, 0, .65); animation: fadeUp 1s cubic-bezier(.2, .8, .2, 1) .45s both; }
+  .sub { position: absolute; left: 6%; right: 6%; bottom: 12%; font-size: 22px; letter-spacing: .2em; color: #a8c4ee;
+         animation: fadeUp 1s cubic-bezier(.2, .8, .2, 1) .8s both; }
+  .scan { position: absolute; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(140, 200, 255, .75), transparent);
+          animation: sweep 2.2s linear .2s both; }
+  @keyframes sweep { from { top: 12%; opacity: 0; } 20% { opacity: 1; } to { top: 92%; opacity: 0; } }
+  .vignette { position: absolute; inset: 0; pointer-events: none;
+              background: radial-gradient(110% 110% at 50% 50%, transparent 55%, rgba(0, 0, 0, .5) 100%); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="photo"></div>
+  <div class="shade"></div>
+  <div class="scan"></div>
+  <div class="badge">I M A G E &nbsp; A S S E T</div>
+  <div class="title">导入的图片，直接进视频</div>
+  <div class="sub">../assets/shot.png · 640×360 · object-fit: cover</div>
+  <div class="vignette"></div>
+</div>
+</body>
+</html>
