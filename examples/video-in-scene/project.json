@@ -1,0 +1,17 @@
+{
+  "name": "video-in-scene",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "capture": "jpeg",
+  "quality": 95,
+  "scenes": [
+    { "id": "mix", "name": "视频底 + 图片叠加", "html": "scenes/mix.html", "duration": 4 }
+  ],
+  "audio": {
+    "sampleRate": 44100,
+    "seed": 909090,
+    "code": "async (ctx, kit, info) => {\n  kit.noise({ start: 0, dur: info.duration, type: 'lowpass', freq: 420, gain: 0.04 })\n  kit.pad({ chord: [130.81, 196.0, 261.63], start: 0, dur: info.duration, gain: 0.07, cutoff: 700, wet: 0.4 })\n  kit.blip({ start: 0.3, freq: 1320, gain: 0.05 })\n  kit.fadeMaster({ in: 0.3, out: 0.6 })\n}"
+  },
+  "render": { "workers": 1, "out": "out/video-in-scene.mp4" }
+}

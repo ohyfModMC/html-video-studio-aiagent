@@ -1,0 +1,12 @@
+{
+  "name": "tiny",
+  "width": 640,
+  "height": 360,
+  "fps": 10,
+  "scenes": [
+    { "id": "night", "html": "../avg-demo/scenes/01-night.html", "duration": 1.5 },
+    { "id": "title", "html": "../avg-demo/scenes/02-title.html", "duration": 1.5 }
+  ],
+  "audio": { "code": "async (ctx, kit) => { kit.chime({ start: 0.2 }); kit.fadeMaster({ in: 0.2, out: 0.3 }) }" },
+  "render": { "workers": 1, "out": "out/tiny.mp4" }
+}

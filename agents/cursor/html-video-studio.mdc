@@ -1,0 +1,41 @@
+---
+description: Render HTML/AVG scenes into a video with sound (html-video-studio)
+alwaysApply: false
+globs:
+  - "**/*.html"
+  - "**/project.json"
+---
+
+# html-video-studio
+
+用 HTML/CSS 写画面 → 逐帧渲染成带音效的 MP4；也能处理现成视频/图片（探测、抽帧、逐帧分析、叠图）。
+
+引擎在**本仓库**（`bin/ lib/ assets/`），零 npm 依赖：Node ≥ 20 + Chrome/Edge + ffmpeg。
+完整 API 与约定见 `SKILL.md`，给人和 AI 的说明书见 `USAGE.md`。
+
+## 规则
+
+1. 先自检：`node bin/render.mjs check` → 必须看到 `"ok": true`。
+2. 做视频先出静帧：`node bin/render.mjs frame <project.json> --at 2.5`，看出图对不对，再渲染整片。
+3. 场景 HTML 里**不要**用 `Date.now()`、无种子随机、CSS `transition`；用 `@keyframes` 与
+   可选的 `window.__seek(seconds)`。
+4. 场景引用素材用相对**场景文件自身目录**的路径（`../assets/x.png`）；`import` 子命令会返回可照抄的
+   `sceneSnippet`。
+5. 长任务：stderr 的 `@@PROGRESS {"written":..,"total":..}` 是进度，stdout 最后一行是结果 JSON。
+
+## 常用命令
+
+```bash
+node bin/render.mjs check
+node bin/render.mjs render examples/avg-demo/tiny.json            # 3 秒冒烟
+node bin/render.mjs render <project.json> --workers 2             # 正式渲染
+node bin/render.mjs frame  <project.json> --at 2.5                # 单帧检查
+node bin/render.mjs probe  <video.mp4>                            # 视频信息
+node bin/render.mjs frames <video.mp4> --fps 2 --out frames/      # 抽帧
+node bin/render.mjs analyze <video.mp4> --fps 2                   # 逐帧分析
+node bin/render.mjs overlay <video.mp4> --image logo.png --x 40 --y 40 --width 220
+node bin/render.mjs image pic.png --width 1280 --crop 1280:720 --format jpeg
+```
+
+项目结构：`project.json`（时间线）+ `scenes/*.html`（画面）+ 可选 `assets/`。
+模板在 `prompts/project-template.json` 与 `prompts/scene-template.html`。

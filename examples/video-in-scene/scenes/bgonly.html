@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>只放背景视频（验证 seek）</title>
+<style>
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #000; }
+  video#bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .tick { position: absolute; left: 12px; bottom: 10px; font: 13px ui-monospace, Consolas, monospace; color: #7fe3c0; }
+</style>
+</head>
+<body>
+<video id="bg" muted playsinline preload="auto" src="../assets/bg.mp4"></video>
+<div class="tick" id="tick">t=0.00</div>
+<script>
+  window.__seek = (seconds) => {
+    window.__avgSeekVideo('#bg', seconds, { loop: false })
+    document.getElementById('tick').textContent = 't=' + seconds.toFixed(2)
+    return seconds
+  }
+</script>
+</body>
+</html>

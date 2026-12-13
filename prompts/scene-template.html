@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>场景模板</title>
+<!--
+  约定：
+  1. 尺寸任意，用相对单位布局（vw/vh/%), 渲染器会把 viewport 固定成项目的 width×height
+  2. 动画一律用 @keyframes；渲染器每帧会暂停并 seek 全部动画，transition 不可 seek
+  3. 需要时间驱动的内容（逐字文本、计数、canvas 绘制）写成 window.__seek(seconds)
+  4. 资源引用以本文件所在目录为准：assets 用 ../assets/xxx.png
+  5. 不要用 Date.now() / 无种子随机，保证逐帧可复现
+-->
+<style>
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #05060a; font-family: "Microsoft YaHei", sans-serif; }
+  .stage { position: absolute; inset: 0; overflow: hidden; }
+  .bg { position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 10%, #1b2a6b, #0b1030 46%, #05060f 100%); }
+  .card { position: absolute; left: 8%; right: 8%; bottom: 12%; padding: 22px 30px; border-radius: 16px;
+          background: rgba(8, 12, 26, .82); border: 1px solid rgba(150, 190, 255, .26); color: #eaf2ff;
+          opacity: 0; transform: translateY(18px); animation: in .6s cubic-bezier(.2, .8, .2, 1) .2s forwards; }
+  @keyframes in { to { opacity: 1; transform: translateY(0); } }
+  .text { font-size: 26px; line-height: 1.6; min-height: 84px; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="bg"></div>
+  <div class="card"><div class="text" id="line"></div></div>
+</div>
+<script>
+  const LINE = '在这里写台词或标题文本。'
+  const CPS = 22 // 每秒字数
+  window.__seek = (seconds) => {
+    const typed = Math.max(0, Math.min(LINE.length, Math.floor(seconds * CPS)))
+    document.getElementById('line').textContent = LINE.slice(0, typed)
+    return seconds
+  }
+</script>
+</body>
+</html>
