@@ -195,22 +195,21 @@ node cordis/check-portability.mjs
 
 ### 5.1 编译（打包）
 
-```bash
-# 1) 生成包内引擎副本（engine/ 是构建产物，不进 git）
-node scripts/sync-engine.mjs
+由于 DSH 浏览器端模块加载器的要求，`lib/client.js` 必须被构建为 CJS 格式并注入 `window.__ModuleLoader__.load` 包装。**源码中只有 `client.src.js`，请务必先执行构建。**
 
-# 2) 语法检查 + 发布内容预览
+```bash
+# 0) 安装构建依赖（首次或更新后需要）
+npm install
+
+# 1) 构建插件：同步引擎、语法检查、并使用 esbuild 打包生成 client.js
 node scripts/build.mjs
 
-# 3) 打 tarball
+# 2) 打 tarball
 npm pack ./packages/dsh-html-video-studio     # → dsh-html-video-studio-0.1.0.tgz
 
-# 4) 试装验证：解包、链接依赖、调用 apply()、断言 13 个工具
+# 3) 试装验证：解包、链接依赖、调用 apply()、断言 13 个工具
 node scripts/verify-package.mjs
 ```
-
-包内没有编译期依赖（源码就是 ESM，DSH 直接加载），所以"编译"= 同步引擎 + 语法检查 + 打包。
-`packages/dsh-html-video-studio/lib/client.js` 是浏览器半部，按 DSH 客户端模块契约导出 `name/inject/apply`。
 
 ### 5.2 安装
 
